@@ -1,0 +1,12 @@
+[Unit]
+Description=Initialize fastpi package signature trust
+ConditionPathExists=!/etc/pacman.d/gnupg/trustdb.gpg
+Before=getty@tty1.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/pacman-key --init
+ExecStart=/usr/bin/pacman-key --populate
+
+[Install]
+WantedBy=multi-user.target

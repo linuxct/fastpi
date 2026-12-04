@@ -1,0 +1,71 @@
+name: Build fastpi
+
+on:
+  workflow_dispatch:
+    inputs:
+      extra_packages:
+        description: Optional Arch packages from core or extra (space or comma separated)
+        type: string
+        default: ''
+      persistence:
+        description: Include an optional writable USB boot entry
+        type: boolean
+        default: false
+      arm:
+        description: Also build an Arch Linux ARM AArch64 UEFI image
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  x86:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build BIOS and UEFI ISO
+        env:
+          EXTRA_PACKAGES: ${{ inputs.extra_packages }}
+          PERSISTENCE: ${{ inputs.persistence }}
+          FASTPI_REVISION: ${{ github.sha }}
+        run: |
+          mkdir -p "$PWD/out"
+          docker run --rm --privileged \
+            --mount "type=bind,source=$PWD,target=/src,readonly" \
+            --mount "type=bind,source=$PWD/out,target=/out" \
+            --env EXTRA_PACKAGES --env PERSISTENCE --env FASTPI_REVISION \
+            archlinux:base bash -euc '
+              pacman -Syu --noconfirm --needed archiso grub jq
+              bash /src/scripts/build.sh /out
+            '
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fastpi-x86_64
+          path: out/
+          if-no-files-found: error
+          compression-level: 0
+
+  arm:
+    if: inputs.arm
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build AArch64 UEFI ISO
+        env:
+          EXTRA_PACKAGES: ${{ inputs.extra_packages }}
+          PERSISTENCE: ${{ inputs.persistence }}
+          FASTPI_REVISION: ${{ github.sha }}
+        run: bash scripts/build-arm-container.sh "$PWD/out"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fastpi-aarch64
+          path: out/
+          if-no-files-found: error
+          compression-level: 0

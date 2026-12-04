@@ -1,0 +1,22 @@
+# fastpi
+
+Boot Arch Linux from USB into a terminal with [Oh My Pi](https://github.com/can1357/oh-my-pi), pacman, Wi-Fi and Ethernet. The live image includes headless Chromium, Git and GitHub CLI, search and JSON tools, Python and Node.js, a C/C++ toolchain, and common archive, PDF, image and media utilities. No desktop starts at boot.
+
+## Build and boot
+
+1. Fork the repo, enable Actions, and run **Build fastpi**.
+2. Leave the inputs blank for an x86-64 BIOS/UEFI ISO. Optionally enter `extra_packages` from `core` or `extra`, enable `persistence`, or enable `arm` for an additional Arch Linux ARM AArch64 UEFI ISO. ARM requires compatible UEFI firmware; this is not a native Raspberry Pi boot image. Secure Boot must be off.
+3. Download the artifact for your architecture. Verify the ISO with `sha256sum -c *.iso.sha256`, then write the ISO to a USB drive using an image writer. This erases the selected drive.
+4. Ethernet uses DHCP. Run `nmtui` for Wi-Fi and `omp` to start. Use OMP's `/login` picker for Codex and other built-in sign-ins, or set a provider API key such as `OPENAI_API_KEY`. For browser-based login, run `fastpi-login` from the USB console; it opens OMP's picker alongside Chromium.
+
+Each build uses current signed Arch packages and the latest stable OMP binary. The artifact includes a version and package manifest. The live user can run `sudo pacman -Syu PACKAGE` without a password; the console is not a security boundary.
+
+## Writable USB (optional)
+
+With `persistence` enabled, on Linux run `sudo bash flash-persistent.sh IMAGE.iso /dev/USB_DISK` with the whole, unmounted USB drive. This **erases it** and creates the ext4 overlay in the remaining space. Select **persistent USB** at boot. This is native Archiso persistence, not Ubuntu Casper; the regular RAM-backed entry works without a writable partition.
+
+Use only one fastpi persistence drive at a time. The overlay is unencrypted and can contain Wi-Fi and OMP credentials. Back up files before reflashing; overlays are not migrated between builds.
+
+## Local builds
+
+On native x86-64 Arch Linux, install `archiso`, `grub` and `jq`, then run `sudo bash scripts/build.sh out`. Set `EXTRA_PACKAGES` or `PERSISTENCE=true` in the build environment to match the workflow inputs. On native ARM64 Linux with Docker, use `bash scripts/build-arm-container.sh out`.

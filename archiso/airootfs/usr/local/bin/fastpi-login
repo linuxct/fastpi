@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ -n ${DISPLAY:-} || -n ${WAYLAND_DISPLAY:-} ]]; then
+    exec omp login "$@"
+fi
+if [[ ! ${XDG_VTNR:-} =~ ^[1-9][0-9]*$ ]]; then
+    printf '%s\n' 'Run fastpi-login directly on the USB system console, or use omp login for a terminal-only flow.' >&2
+    exit 1
+fi
+exec startx /usr/local/lib/fastpi/login-xsession "$@" -- "vt$XDG_VTNR" -nolisten tcp
