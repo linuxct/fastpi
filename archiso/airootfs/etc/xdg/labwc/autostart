@@ -1,0 +1,2 @@
+#!/bin/sh
+swaybg -i /usr/share/backgrounds/fastpi/pillars-of-creation.jpg -m fill &

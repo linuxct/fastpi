@@ -17,6 +17,7 @@ airootfs_image_tool_options=(-comp xz -b 256K)
 file_permissions=(
     [/etc/shadow]='0:0:400'
     [/etc/sudoers.d/fastpi]='0:0:440'
+    [/etc/xdg/labwc/autostart]='0:0:755'
     [/home/fastpi]='1000:1000:750'
     [/home/fastpi/.local]='1000:1000:700'
     [/home/fastpi/.local/bin]='1000:1000:700'

@@ -15,6 +15,8 @@ Use `paru -S <package>` as the live user and review the AUR build files before i
 
 Run `labwc -s foot` for the Wayland desktop. Right-click the background for the terminal, Chromium, OMP sign-in, or a return to the console. `fastpi-login` can also open a temporary Wayland sign-in session directly from the console.
 
+The desktop wallpaper is [Pillars of Creation on Wallhaven](https://wallhaven.cc/w/o5dlkm), adapted from the [ESA/Webb image](https://esawebb.org/images/weic2216b/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Credit: NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI). Cropped and composited with the fastpi logo.
+
 ## Writable USB (optional)
 
 With `persistence` enabled, on Linux run `sudo bash flash-persistent.sh IMAGE.iso /dev/USB_DISK` with the whole, unmounted USB drive. This **erases it** and creates the ext4 overlay in the remaining space. Select **persistent USB** at boot. This is native Archiso persistence, not Ubuntu Casper; the regular RAM-backed entry works without a writable partition.

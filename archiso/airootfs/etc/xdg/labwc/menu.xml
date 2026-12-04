@@ -11,6 +11,9 @@
       <action name="Execute" command="foot fastpi-login" />
     </item>
     <separator />
+    <item label="Wallpaper credits (ESA/Webb)">
+      <action name="Execute" command="chromium --ozone-platform=wayland https://esawebb.org/images/weic2216b/" />
+    </item>
     <item label="Return to console">
       <action name="Exit" />
     </item>
