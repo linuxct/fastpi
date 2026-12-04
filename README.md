@@ -1,4 +1,4 @@
-# fastpi
+![fastpi — boot fast. build anywhere.](assets/fastpi.svg)
 
 Boot Arch Linux from USB into a terminal with [Oh My Pi](https://github.com/can1357/oh-my-pi), pacman, Wi-Fi and Ethernet. The live image includes headless Chromium, Git and GitHub CLI, search and JSON tools, Python and Node.js, a C/C++ toolchain, and common archive, PDF, image and media utilities. No desktop starts at boot.
 

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="166" viewBox="0 0 620 166" role="img" aria-labelledby="title desc">
+  <title id="title">fastpi — boot fast. build anywhere.</title>
+  <desc id="desc">A raspberry-pink speed mark and fastpi wordmark for the Arch Linux live USB.</desc>
+  <g fill="#d73565">
+    <path d="M46 30h110l-15 18H69l-11 13h63l-15 18H43L17 110H0z"/>
+    <path d="M25 92h34l-7 8H18z" opacity=".55"/>
+    <text x="165" y="98" font-family="ui-monospace, monospace" font-size="96" font-weight="800" font-style="italic" letter-spacing="-8">fastpi</text>
+  </g>
+  <path d="M169 119h26l-6 7h-26z" fill="#739a36"/>
+  <text x="207" y="128" fill="#737d89" font-family="ui-monospace, monospace" font-size="15" font-weight="700" letter-spacing="2">BOOT FAST. BUILD ANYWHERE.</text>
+  <text x="207" y="150" fill="#737d89" font-family="ui-monospace, monospace" font-size="12" letter-spacing="1.6">ARCH LINUX LIVE USB / OH MY PI</text>
+</svg>
