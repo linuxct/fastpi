@@ -67,6 +67,7 @@ wants=$root/etc/systemd/system/multi-user.target.wants
 ln -s /usr/lib/systemd/system/NetworkManager.service "$wants/NetworkManager.service"
 ln -s /usr/lib/systemd/system/systemd-timesyncd.service "$wants/systemd-timesyncd.service"
 ln -s ../fastpi-keyring.service "$wants/fastpi-keyring.service"
+ln -s /dev/null "$root/etc/systemd/system/systemd-firstboot.service"
 
 if [[ $arch == aarch64 ]]; then
     # mkarchiso expects the kernel under /boot/vmlinuz-*, not the ALARM /boot/Image name.
@@ -116,21 +117,26 @@ fetch=(curl --fail --silent --show-error --location --proto '=https' --proto-red
 version=$(jq -er '.build.version | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))' "$tmp/omp.json")
 sha=$(jq -er '.file.sha256 | select(test("^[0-9a-f]{64}$"))' "$tmp/omp.json")
 url=$(jq -er '.download | select(startswith("https://"))' "$tmp/omp.json")
-omp=$root/usr/local/bin/omp
+omp=$root/home/fastpi/.local/bin/omp
+mkdir -p -- "$(dirname -- "$omp")"
 "${fetch[@]}" --output "$omp" "$url"
 printf '%s  %s\n' "$sha" "$omp" | sha256sum --check --status || fail 'OMP binary checksum mismatch'
 license=$root/usr/local/share/licenses/omp
 mkdir -p -- "$license"
 "${fetch[@]}" --output "$license/LICENSE" "https://raw.githubusercontent.com/can1357/oh-my-pi/v$version/LICENSE"
+bash "$repo/scripts/stage-paru.sh" "$arch" "$root" > "$tmp/paru.manifest"
 
 mkarchiso -v -w "$tmp/work" -o "$tmp" "$profile"
-arch-chroot "$tmp/work/$arch/airootfs" /usr/local/bin/omp --version
+arch-chroot -u 1000:1000 "$tmp/work/$arch/airootfs" \
+    /usr/bin/env HOME=/home/fastpi USER=fastpi /bin/bash -lc \
+    'test -w "$HOME/.local/bin" && test -w "$HOME/.omp/agent/config.yml" && omp --version && paru --version'
 image=fastpi-$FASTPI_BUILD_ID-$arch.iso
 pkglist=$tmp/work/iso/fastpi/pkglist.$arch.txt
 archiso_version=${FASTPI_ARCHISO_VERSION:-$(pacman -Q archiso | cut -d ' ' -f2)}
 {
     printf 'architecture=%s\nfastpi_revision=%s\narchiso_version=%s\nomp_version=%s\nomp_sha256=%s\npersistence=%s\n' \
         "$arch" "${FASTPI_REVISION:-unknown}" "$archiso_version" "$version" "$sha" "$persistence"
+    cat -- "$tmp/paru.manifest"
     printf '\n[packages]\n'
     cat -- "$pkglist"
 } > "$tmp/$image.manifest.txt"

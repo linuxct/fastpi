@@ -3,5 +3,3 @@ syslinux
 amd-ucode
 intel-ucode
 linux-firmware-amdgpu
-linux-firmware-nvidia
-shellcheck

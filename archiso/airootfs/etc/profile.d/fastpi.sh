@@ -1,4 +1,7 @@
 export PI_BROWSER_WEBKIT=0
+if [[ ${USER:-} == fastpi ]]; then
+    export PATH="$HOME/.local/bin:$PATH"
+fi
 if [[ $- == *i* && -t 1 && ${USER:-} == fastpi && -z ${DISPLAY:-}${WAYLAND_DISPLAY:-} ]]; then
     if [[ ${TERM:-dumb} != dumb && -z ${NO_COLOR:-} ]]; then
         printf '\033[1;95m'
@@ -17,6 +20,7 @@ if [[ $- == *i* && -t 1 && ${USER:-} == fastpi && -z ${DISPLAY:-}${WAYLAND_DISPL
     printf '     %-15s %s\n' \
         omp 'start Oh My Pi' \
         nmtui 'connect to Wi-Fi' \
-        fastpi-login 'browser sign-in'
+        fastpi-login 'browser sign-in' \
+        labwc 'start the Wayland desktop'
     printf '\n'
 fi

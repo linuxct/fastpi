@@ -96,7 +96,7 @@ PACMAN
 pacman-key --init
 pacman-key --populate archlinuxarm
 pacman -Syu --noconfirm --needed archlinuxarm-keyring arch-install-scripts curl dosfstools \
-    e2fsprogs erofs-utils git grub jq libarchive libisoburn mkinitcpio-archiso mtools rsync squashfs-tools
+    e2fsprogs git grub jq libarchive libisoburn mkinitcpio-archiso mtools rsync squashfs-tools
 
 # ALARM's arm64-efi GRUB uses firmware input instead of the x86 keyboard and
 # USB modules that upstream v92 requests unconditionally.

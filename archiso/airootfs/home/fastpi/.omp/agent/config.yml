@@ -1,0 +1,9 @@
+symbolPreset: ascii
+composer:
+  shape: band
+theme:
+  dark: dark-terminal
+startup:
+  setupWizard: false
+update:
+  auto: true

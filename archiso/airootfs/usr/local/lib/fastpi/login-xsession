@@ -1,6 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-
-export BROWSER=/usr/bin/chromium
-openbox &
-exec xterm -title 'fastpi — provider sign-in' -fa monospace -fs 13 -geometry 100x28 -e omp login "$@"

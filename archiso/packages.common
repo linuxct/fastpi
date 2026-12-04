@@ -22,11 +22,8 @@ git
 github-cli
 jq
 nano
-nodejs
-npm
 openssh
 python
-python-pip
 ripgrep
 rsync
 sqlite
@@ -34,16 +31,7 @@ tmux
 unzip
 zip
 
-# Common document, image and media tools.
-ffmpeg
-imagemagick
-poppler
-
-# Chromium runs headless by default; the X session is opt-in for interactive login.
+# Chromium works headless or in the on-demand Wayland desktop.
 chromium
-openbox
-xf86-input-libinput
-xorg-server
-xorg-xinit
-xorg-xauth
-xterm
+foot
+labwc
